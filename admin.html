@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdhiPicks Admin</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .order { background:#fff; border:1px solid #ddd; padding:1rem; margin:1rem; border-radius:10px; }
+    .status-btns button { margin:5px; padding:5px 10px; border:none; border-radius:5px; cursor:pointer; }
+    .pending { background:orange; color:#fff; }
+    .shipped { background:blue; color:#fff; }
+    .delivered { background:green; color:#fff; }
+    .cancelled { background:red; color:#fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="logo">✨ AdhiPicks Admin ✨</h1>
+  </header>
+
+  <!-- Login -->
+  <section id="login-section">
+    <h2>Admin Login</h2>
+    <form onsubmit="adminLogin(event)">
+      <input type="text" id="admin-email" placeholder="Email" required>
+      <input type="password" id="admin-pass" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+  </section>
+
+  <!-- Orders -->
+  <section id="orders-section" style="display:none;">
+    <h2>Customer Orders</h2>
+    <div id="orders-list"></div>
+    <button onclick="logout()">Logout</button>
+  </section>
+
+  <script>
+    const adminEmail = "adhirajs0930@gmail.com";
+    const adminPass = "adhi4834";
+
+    function adminLogin(e) {
+      e.preventDefault();
+      let email = document.getElementById("admin-email").value;
+      let pass = document.getElementById("admin-pass").value;
+
+      if(email === adminEmail && pass === adminPass){
+        document.getElementById("login-section").style.display="none";
+        document.getElementById("orders-section").style.display="block";
+        loadOrders();
+      } else {
+        alert("Invalid credentials!");
+      }
+    }
+
+    function loadOrders(){
+      let orders = JSON.parse(localStorage.getItem("orders")) || [];
+      let ordersList = document.getElementById("orders-list");
+      ordersList.innerHTML = "";
+
+      if(orders.length === 0){
+        ordersList.innerHTML = "<p>No orders yet.</p>";
+        return;
+      }
+
+      orders.forEach((order,i)=>{
+        let div = document.createElement("div");
+        div.className="order";
+        div.innerHTML=`
+          <h3>Order #${i+1}</h3>
+          <p><b>Name:</b> ${order.name}</p>
+          <p><b>Phone:</b> ${order.phone}</p>
+          <p><b>Address:</b> ${order.address}</p>
+          <p><b>Payment:</b> ${order.payment}</p>
+          <h4>Items:</h4>
+          <ul>${order.items.map(item=>`<li>${item.name} - ₹${item.price}</li>`).join("")}</ul>
+          <p><b>Status:</b> <span id="status-${i}">${order.status || "Pending"}</span></p>
+          <div class="status-btns">
+            <button class="pending" onclick="updateStatus(${i}, 'Pending')">Pending</button>
+            <button class="shipped" onclick="updateStatus(${i}, 'Shipped')">Shipped</button>
+            <button class="delivered" onclick="updateStatus(${i}, 'Delivered')">Delivered</button>
+            <button class="cancelled" onclick="updateStatus(${i}, 'Cancelled')">Cancel</button>
+          </div>
+        `;
+        ordersList.appendChild(div);
+      });
+    }
+
+    function updateStatus(index, status){
+      let orders = JSON.parse(localStorage.getItem("orders")) || [];
+      if(orders[index]){
+        orders[index].status = status;
+        localStorage.setItem("orders", JSON.stringify(orders));
+        document.getElementById("status-"+index).innerText = status;
+      }
+    }
+
+    function logout(){
+      document.getElementById("orders-section").style.display="none";
+      document.getElementById("login-section").style.display="block";
+    }
+  </script>
+</body>
+</html>

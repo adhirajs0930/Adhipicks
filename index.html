@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdhiPicks - Football Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 class="logo">✨ AdhiPicks ✨</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a href="#" onclick="viewCart()">🛒 Cart</a>
+    </nav>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <h2>Get Your Dream Footballs Today!</h2>
+    <button onclick="scrollToProducts()">Shop Now</button>
+  </section>
+
+  <!-- Products -->
+  <section id="products">
+    <h2>⚽ Our Football Collection</h2>
+    <div id="product-list"></div>
+  </section>
+
+  <!-- Cart Section -->
+  <section id="cart-section" style="display:none;">
+    <h2>🛒 Your Cart</h2>
+    <div id="cart-items"></div>
+    <button onclick="checkout()">Checkout</button>
+  </section>
+
+  <!-- Checkout Section -->
+  <section id="checkout-section" style="display:none;">
+    <h2>Checkout</h2>
+    <form onsubmit="placeOrder(event)">
+      <input type="text" id="cust-name" placeholder="Your Name" required>
+      <input type="text" id="cust-phone" placeholder="Phone Number" required>
+      <input type="text" id="cust-address" placeholder="Address" required>
+      <select id="cust-payment" required>
+        <option value="Cash on Delivery">Cash on Delivery</option>
+        <option value="Online Payment">Online Payment</option>
+      </select>
+      <button type="submit">Place Order</button>
+    </form>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
